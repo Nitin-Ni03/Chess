@@ -6,6 +6,7 @@ export function ChessBoard({
   turn,
   is3d = true,
   theme = 'wood',
+  pieceSet = 'auto',
   flipped = false,
   lastMove = null,
   isCheck = false,
@@ -223,11 +224,11 @@ export function ChessBoard({
                         <div
                           draggable={!disabled && piece.color === turn}
                           onDragStart={(e) => handleDragStart(e, square, piece)}
-                          className={`w-[85%] h-[85%] flex items-center justify-center chess-piece ${
+                          className={`w-[88%] h-[88%] flex items-center justify-center chess-piece ${
                             draggingSquare === square ? 'dragging' : ''
                           }`}
                         >
-                          <ChessPiece piece={piece} theme={theme} />
+                          <ChessPiece piece={piece} theme={theme} pieceSet={pieceSet} />
                         </div>
                       )}
 

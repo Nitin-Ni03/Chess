@@ -34,6 +34,7 @@ export function GameReviewModal({
   whiteElo = 1200,
   blackElo = 1200,
   theme = 'wood',
+  pieceSet = 'auto',
   is3d = false,
 }) {
   if (!isOpen) return null;
@@ -300,6 +301,7 @@ export function GameReviewModal({
                   turn={currentChess.turn()}
                   is3d={is3d}
                   theme={theme}
+                  pieceSet={pieceSet}
                   flipped={false}
                   lastMove={activeMove ? { from: activeMove.from, to: activeMove.to } : null}
                   badges={boardBadges}

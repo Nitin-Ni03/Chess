@@ -15,7 +15,8 @@ import { GameOverModal } from './components/GameOverModal';
 import { GameReviewModal } from './components/GameReviewModal';
 import { Header } from './components/Header';
 import { soundService } from './services/soundService';
-import { storage } from './utils/storage';
+import { storage, DEFAULT_SETTINGS } from './utils/storage';
+import { resolvePieceTheme } from './components/ChessPieces';
 import { exportPGNContent } from './utils/chessHelpers';
 import { findBestMove, getMoveHint, getPositionEvalScore } from './ai/chessAI';
 import { analyzeMove } from './ai/reviewEngine';
@@ -118,9 +119,8 @@ export default function App() {
   };
 
   const handleResetSettings = () => {
-    const def = storage.getSettings();
-    setSettings(def);
-    storage.saveSettings(def);
+    setSettings(DEFAULT_SETTINGS);
+    storage.saveSettings(DEFAULT_SETTINGS);
   };
 
   const handleResetStats = () => {
@@ -489,6 +489,8 @@ export default function App() {
               advantage={topPlayerInfo.advantage}
               isOnline={topPlayerInfo.isOnline}
               isConnected={topPlayerInfo.isConnected}
+              theme={settings.theme}
+              pieceSet={settings.pieceSet}
             />
           </div>
 
@@ -499,6 +501,7 @@ export default function App() {
               turn={turn}
               is3d={settings.is3d}
               theme={settings.theme}
+              pieceSet={settings.pieceSet}
               flipped={boardFlipped}
               lastMove={lastMove}
               isCheck={isCheck}
@@ -513,32 +516,32 @@ export default function App() {
               arrows={boardArrows}
             />
 
-            {/* Character Theme Label Badge */}
-            {settings.theme === 'marvel-avengers' && (
-              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-red-950/80 border border-red-500/50 backdrop-blur-md text-[10px] font-bold text-red-300 tracking-widest whitespace-nowrap select-none">
-                🦸 MARVEL AVENGERS vs VILLAINS
-              </div>
-            )}
-            {settings.theme === 'marvel-xmen' && (
-              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/50 backdrop-blur-md text-[10px] font-bold text-purple-300 tracking-widest whitespace-nowrap select-none">
-                ⚡ X-MEN vs BROTHERHOOD
-              </div>
-            )}
-            {settings.theme === 'naruto' && (
-              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-green-950/80 border border-green-500/50 backdrop-blur-md text-[10px] font-bold text-green-300 tracking-widest whitespace-nowrap select-none">
-                🍃 LEAF VILLAGE vs AKATSUKI
-              </div>
-            )}
-            {settings.theme === 'infinity' && (
-              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-violet-950/80 border border-violet-500/50 backdrop-blur-md text-[10px] font-bold text-violet-300 tracking-widest whitespace-nowrap select-none">
-                💎 INFINITY STONES BOARD
-              </div>
-            )}
-            {settings.theme === 'shinobi' && (
-              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-sky-950/80 border border-sky-500/50 backdrop-blur-md text-[10px] font-bold text-sky-300 tracking-widest whitespace-nowrap select-none">
-                🌙 SHINOBI NIGHT BOARD
-              </div>
-            )}
+            {/* Active Character Theme Label Badge */}
+            {(() => {
+              const activePieces = resolvePieceTheme(settings.theme, settings.pieceSet);
+              if (activePieces === 'marvel-avengers') {
+                return (
+                  <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-red-950/85 border border-amber-500/50 backdrop-blur-md text-[10px] font-bold text-amber-200 tracking-widest whitespace-nowrap select-none">
+                    🦸 AVENGERS vs THANOS CABAL
+                  </div>
+                );
+              }
+              if (activePieces === 'marvel-xmen') {
+                return (
+                  <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-purple-950/85 border border-yellow-400/50 backdrop-blur-md text-[10px] font-bold text-yellow-200 tracking-widest whitespace-nowrap select-none">
+                    ⚡ X-MEN vs BROTHERHOOD
+                  </div>
+                );
+              }
+              if (activePieces === 'naruto') {
+                return (
+                  <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 rounded-full bg-emerald-950/85 border border-emerald-400/50 backdrop-blur-md text-[10px] font-bold text-emerald-200 tracking-widest whitespace-nowrap select-none">
+                    🍃 KONOHA SHINOBI vs AKATSUKI
+                  </div>
+                );
+              }
+              return null;
+            })()}
 
             {/* AI Thinking Floating Indicator */}
             {isAiThinking && (
@@ -576,6 +579,8 @@ export default function App() {
               advantage={bottomPlayerInfo.advantage}
               isOnline={bottomPlayerInfo.isOnline}
               isConnected={bottomPlayerInfo.isConnected}
+              theme={settings.theme}
+              pieceSet={settings.pieceSet}
             />
           </div>
         </div>
@@ -684,6 +689,8 @@ export default function App() {
       {pendingPromotion && (
         <PromotionModal
           color={turn}
+          theme={settings.theme}
+          pieceSet={settings.pieceSet}
           onSelect={confirmPromotion}
           onCancel={cancelPromotion}
         />
@@ -756,6 +763,7 @@ export default function App() {
         whiteElo={stats.elo}
         blackElo={topPlayerInfo.rating}
         theme={settings.theme}
+        pieceSet={settings.pieceSet}
         is3d={settings.is3d}
       />
     </div>

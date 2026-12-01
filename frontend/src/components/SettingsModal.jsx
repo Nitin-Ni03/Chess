@@ -1,5 +1,6 @@
 import React from 'react';
-import { Settings, Volume2, VolumeX, Eye, Layers, Zap, X, RotateCcw, Palette, Clock } from 'lucide-react';
+import { Settings, Volume2, VolumeX, Eye, Layers, Zap, X, RotateCcw, Palette, Clock, Crown } from 'lucide-react';
+import { ChessPiece } from './ChessPieces';
 
 export function SettingsModal({
   isOpen,
@@ -12,20 +13,27 @@ export function SettingsModal({
 
   const themes = [
     // ── Classic board themes ──────────────────────────────────────────────────
-    { id: 'wood',           name: 'Classic Wood',       light: '#e3c193', dark: '#8b4a24',  tag: null },
-    { id: 'marble',         name: 'Marble',             light: '#e2e8f0', dark: '#64748b',  tag: null },
-    { id: 'gold',           name: 'Royal Gold',         light: '#fae8b2', dark: '#b8860b',  tag: null },
-    { id: 'darkmodern',     name: 'Dark Modern',        light: '#32374a', dark: '#1a1c24',  tag: null },
-    { id: 'cyberpunk',      name: 'Cyberpunk',          light: '#06b6d4', dark: '#d946ef',  tag: null },
-    { id: 'neon',           name: 'Neon Emerald',       light: '#a7f3d0', dark: '#059669',  tag: null },
-    // ── Marvel character themes ────────────────────────────────────────────────
-    { id: 'marvel-avengers', name: 'Avengers',          light: '#fef3c7', dark: '#1e3a8a',  tag: '🦸 MARVEL' },
-    { id: 'marvel-xmen',     name: 'X-Men',             light: '#fef08a', dark: '#4c1d95',  tag: '⚡ MARVEL' },
-    // ── Naruto character theme ─────────────────────────────────────────────────
-    { id: 'naruto',          name: 'Naruto',            light: '#dcfce7', dark: '#881337',  tag: '🍃 NARUTO' },
-    // ── Extra board-only themes ───────────────────────────────────────────────
-    { id: 'infinity',        name: 'Infinity Stone',    light: '#ede9fe', dark: '#4c1d95',  tag: '💎 MARVEL' },
-    { id: 'shinobi',         name: 'Shinobi Night',     light: '#1e3a5f', dark: '#0a0f1a',  tag: '🌙 NARUTO' },
+    { id: 'wood',            name: 'Classic Wood',       light: '#e3c193', dark: '#8b4a24',  tag: null },
+    { id: 'marble',          name: 'Marble',             light: '#e2e8f0', dark: '#64748b',  tag: null },
+    { id: 'gold',            name: 'Royal Gold',         light: '#fae8b2', dark: '#b8860b',  tag: null },
+    { id: 'darkmodern',      name: 'Dark Modern',        light: '#32374a', dark: '#1a1c24',  tag: null },
+    { id: 'cyberpunk',       name: 'Cyberpunk',          light: '#06b6d4', dark: '#d946ef',  tag: null },
+    { id: 'neon',            name: 'Neon Emerald',       light: '#a7f3d0', dark: '#059669',  tag: null },
+    // ── Marvel character & cosmic boards ──────────────────────────────────────
+    { id: 'marvel-avengers', name: 'Avengers',           light: '#f3e4c3', dark: '#1d356e',  tag: 'MARVEL' },
+    { id: 'marvel-xmen',     name: 'X-Men',              light: '#ebe6c8', dark: '#3f2272',  tag: 'MARVEL' },
+    { id: 'infinity',        name: 'Infinity Stone',     light: '#e7dffb', dark: '#3b1c7a',  tag: 'MARVEL' },
+    // ── Naruto character & shinobi boards ─────────────────────────────────────
+    { id: 'naruto',          name: 'Konoha Scroll',      light: '#ede3c9', dark: '#6b1427',  tag: 'NARUTO' },
+    { id: 'shinobi',         name: 'Shinobi Night',      light: '#b9cbe0', dark: '#1b2d47',  tag: 'NARUTO' },
+  ];
+
+  const pieceSets = [
+    { id: 'auto',            name: 'Auto (Match Board)', desc: 'Switches pieces automatically with theme' },
+    { id: 'marvel-avengers', name: 'Avengers vs Villains', desc: 'Iron Man, Thor, Cap, Black Panther vs Thanos' },
+    { id: 'marvel-xmen',     name: 'X-Men vs Brotherhood', desc: 'Prof. X, Storm, Wolverine, Beast vs Magneto' },
+    { id: 'naruto',          name: 'Konoha vs Akatsuki', desc: 'Naruto, Sakura, Kakashi, Sasuke vs Pain' },
+    { id: 'classic',         name: 'Classic Staunton', desc: 'Standard FIDE tournament silhouettes' },
   ];
 
   const difficulties = [
@@ -146,6 +154,48 @@ export function SettingsModal({
                   </div>
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* Sculpted Character Piece Set Selector */}
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-3 flex items-center gap-1.5">
+              <Crown className="w-3.5 h-3.5 text-amber-400" />
+              Chess Piece Sculpt Style
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {pieceSets.map((ps) => {
+                const previewTheme = ps.id === 'auto' ? settings.theme : ps.id;
+                const previewSet = ps.id === 'auto' ? 'auto' : ps.id;
+                const isSelected = (settings.pieceSet || 'auto') === ps.id;
+                return (
+                  <button
+                    key={ps.id}
+                    onClick={() => onUpdateSetting('pieceSet', ps.id)}
+                    className={`p-2.5 rounded-xl border flex items-center gap-2.5 text-left transition-all ${
+                      isSelected
+                        ? 'border-amber-400 bg-amber-500/10 ring-1 ring-amber-400'
+                        : 'border-neutral-800 bg-neutral-900/60 hover:border-neutral-700'
+                    }`}
+                  >
+                    <div className="flex items-center -space-x-1.5 flex-shrink-0 bg-neutral-950/70 px-1.5 py-1 rounded-lg border border-white/10">
+                      <div className="w-6 h-6">
+                        <ChessPiece piece={{ type: 'k', color: 'w' }} theme={previewTheme} pieceSet={previewSet} />
+                      </div>
+                      <div className="w-6 h-6">
+                        <ChessPiece piece={{ type: 'n', color: 'b' }} theme={previewTheme} pieceSet={previewSet} />
+                      </div>
+                      <div className="w-5 h-5 self-end">
+                        <ChessPiece piece={{ type: 'p', color: 'w' }} theme={previewTheme} pieceSet={previewSet} />
+                      </div>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-neutral-200 truncate">{ps.name}</div>
+                      <div className="text-[10px] text-neutral-400 truncate">{ps.desc}</div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

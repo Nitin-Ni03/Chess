@@ -16,6 +16,8 @@ export function PlayerCard({
   isOnline = false,
   isConnected = true,
   isWhite = true,
+  theme = 'wood',
+  pieceSet = 'auto',
 }) {
   const isTimeCritical = time !== null && time <= 30 && time > 0;
   const isTimeOut = time === 0;
@@ -68,7 +70,7 @@ export function PlayerCard({
           <div className="flex items-center gap-1 mt-1 flex-wrap min-h-[18px]">
             {capturedPieces.map((pieceType, idx) => (
               <div key={idx} className="w-4 h-4 flex-shrink-0 -mr-1">
-                <ChessPiece piece={{ type: pieceType, color: color === 'w' ? 'b' : 'w' }} />
+                <ChessPiece piece={{ type: pieceType, color: color === 'w' ? 'b' : 'w' }} theme={theme} pieceSet={pieceSet} />
               </div>
             ))}
             {advantage > 0 && (

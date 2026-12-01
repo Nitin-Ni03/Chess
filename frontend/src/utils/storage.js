@@ -7,7 +7,7 @@ const STORAGE_KEYS = {
 };
 
 export const DEFAULT_SETTINGS = {
-  theme: 'wood', // 'wood' | 'marble' | 'gold' | 'darkmodern' | 'cyberpunk' | 'neon'
+  theme: 'wood', // 'wood' | 'marble' | 'gold' | 'darkmodern' | 'cyberpunk' | 'neon' | 'marvel-avengers' | 'marvel-xmen' | 'naruto' | 'infinity' | 'shinobi'
   is3d: true,
   soundEnabled: true,
   soundVolume: 0.8,
@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS = {
   customDarkColor: '',
   difficulty: 'medium', // 'easy' | 'medium' | 'hard'
   timeControl: '10+0', // '1+0' (Bullet), '3+0' (Blitz), '5+0' (Blitz), '10+0' (Rapid), 'unlimited'
-  pieceSet: 'staunton',
+  pieceSet: 'auto', // 'auto' | 'classic' | 'marvel-avengers' | 'marvel-xmen' | 'naruto'
 };
 
 export const DEFAULT_STATS = {
@@ -37,7 +37,10 @@ export const storage = {
   getSettings() {
     try {
       const data = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-      return data ? { ...DEFAULT_SETTINGS, ...JSON.parse(data) } : DEFAULT_SETTINGS;
+      if (!data) return DEFAULT_SETTINGS;
+      const merged = { ...DEFAULT_SETTINGS, ...JSON.parse(data) };
+      if (merged.pieceSet === 'staunton') merged.pieceSet = 'auto';
+      return merged;
     } catch {
       return DEFAULT_SETTINGS;
     }

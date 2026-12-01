@@ -101,59 +101,59 @@
   --board-shadow: rgba(5, 150, 105, 0.4);
 }
 
-/* 7. Marvel Avengers — Iron Man Gold / Deep Space Blue */
+/* 7. Marvel Avengers — Stark Champagne Gold / Helicarrier Cobalt */
 .theme-marvel-avengers {
-  --board-border: #7c2d12;
-  --board-bevel: #431407;
-  --sq-light: #fef3c7;
-  --sq-dark: #1e3a8a;
-  --sq-light-text: #92400e;
-  --sq-dark-text: #bfdbfe;
+  --board-border: #6b1d12;
+  --board-bevel: #3a0d08;
+  --sq-light: #f3e4c3;
+  --sq-dark: #1d356e;
+  --sq-light-text: #7c2d12;
+  --sq-dark-text: #fde68a;
   --board-shadow: rgba(220, 38, 38, 0.55);
 }
 
-/* 8. Marvel X-Men — Xavier Yellow / Brotherhood Purple */
+/* 8. Marvel X-Men — Cerebro Platinum / Xavier Indigo */
 .theme-marvel-xmen {
   --board-border: #3b0764;
   --board-bevel: #1e0138;
-  --sq-light: #fef08a;
-  --sq-dark: #4c1d95;
-  --sq-light-text: #713f12;
-  --sq-dark-text: #e9d5ff;
+  --sq-light: #ebe6c8;
+  --sq-dark: #3f2272;
+  --sq-light-text: #581c87;
+  --sq-dark-text: #fef08a;
   --board-shadow: rgba(168, 85, 247, 0.5);
 }
 
-/* 9. Naruto — Leaf Village Green / Akatsuki Crimson */
+/* 9. Naruto — Konoha Washi Scroll / Akatsuki Crimson */
 .theme-naruto {
   --board-border: #14532d;
   --board-bevel: #052e16;
-  --sq-light: #dcfce7;
-  --sq-dark: #881337;
+  --sq-light: #ede3c9;
+  --sq-dark: #6b1427;
   --sq-light-text: #166534;
   --sq-dark-text: #fecdd3;
   --board-shadow: rgba(220, 38, 38, 0.45);
 }
 
-/* 10. Infinity Stone — Cosmic Purple / Galactic Gold */
+/* 10. Infinity Stone — Cosmic Starlight / Bifrost Violet */
 .theme-infinity {
   --board-border: #2e1065;
   --board-bevel: #1a0845;
-  --sq-light: #ede9fe;
-  --sq-dark: #4c1d95;
-  --sq-light-text: #5b21b6;
+  --sq-light: #e7dffb;
+  --sq-dark: #3b1c7a;
+  --sq-light-text: #4c1d95;
   --sq-dark-text: #ddd6fe;
   --board-shadow: rgba(124, 58, 237, 0.6);
 }
 
-/* 11. Shinobi Night — Moonlit Blue / Shadow Black */
+/* 11. Shinobi Night — Moonlit Silver-Mist / Valley Slate */
 .theme-shinobi {
   --board-border: #0c1a2e;
   --board-bevel: #060d18;
-  --sq-light: #1e3a5f;
-  --sq-dark: #0a0f1a;
-  --sq-light-text: #93c5fd;
-  --sq-dark-text: #60a5fa;
-  --board-shadow: rgba(14, 165, 233, 0.4);
+  --sq-light: #b9cbe0;
+  --sq-dark: #1b2d47;
+  --sq-light-text: #1e3a5f;
+  --sq-dark-text: #bae6fd;
+  --board-shadow: rgba(14, 165, 233, 0.45);
 }
 
 /* Board 3D Frame & Edge Styling */
