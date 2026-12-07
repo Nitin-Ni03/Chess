@@ -122,3 +122,4 @@ export function ChessPedestal({ isWhite, rank = 'minor', accentColor, idPrefix }
     </g>
   );
 }
+

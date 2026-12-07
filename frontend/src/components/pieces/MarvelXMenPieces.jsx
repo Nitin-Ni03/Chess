@@ -430,3 +430,4 @@ export function MarvelXMenChessPiece({ type, isWhite, className }) {
     }
   }
 }
+

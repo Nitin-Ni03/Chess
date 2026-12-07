@@ -590,3 +590,4 @@ export function MarvelAvengersChessPiece({ type, isWhite, className }) {
     }
   }
 }
+

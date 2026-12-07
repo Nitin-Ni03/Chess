@@ -96,3 +96,4 @@ export function ClassicChessPiece({ type, isWhite, className }) {
     default:  return <ClassicPawn isWhite={isWhite} className={className} />;
   }
 }
+

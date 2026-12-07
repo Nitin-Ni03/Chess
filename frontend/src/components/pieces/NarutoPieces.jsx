@@ -430,3 +430,4 @@ export function NarutoChessPiece({ type, isWhite, className }) {
     }
   }
 }
+
